@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>收集完整性检查</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">✓</span>
+      <div>
+        <h1>收集完整性检查</h1>
+        <p class="sub" id="subInfo">读取配置中…</p>
+      </div>
+    </div>
+    <div class="rootbar">
+      <div class="rootline">
+        <input id="rootInput" spellcheck="false" placeholder="待检查根目录，例如 /data/收集 或 D:\收集">
+        <button class="btn ghost" id="btnBrowse">浏览</button>
+      </div>
+    </div>
+    <div class="topactions">
+      <button class="btn primary" id="btnCheck">重新检查</button>
+      <button class="btn" id="btnSave">保存配置</button>
+      <button class="btn ghost" id="btnExport">导出报告</button>
+      <button class="btn ghost" id="btnSettings">全局设置</button>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+    <aside class="panel side">
+      <div class="sideTabs">
+        <button class="tab on" data-tab="dash">统计看板</button>
+        <button class="tab" data-tab="edit">目录设置</button>
+      </div>
+      <div class="sideScroll">
+        <div class="pane" id="paneDash">
+          <div class="hero" id="hero"></div>
+          <div class="stats" id="stats"></div>
+          <div class="dashSect">
+            <div class="sh"><span>待处理目录</span><span id="todoCount"></span></div>
+            <div id="todoList"><div class="dashEmpty">尚未检查</div></div>
+          </div>
+        </div>
+        <div class="pane" id="paneEdit" hidden></div>
+      </div>
+    </aside>
+
+    <section class="panel treePanel">
+      <div class="panelHead">
+        <input id="search" class="search" placeholder="搜索目录、文件、规则…">
+        <label class="chk"><input type="checkbox" id="onlyMissing"> 只看未完成</label>
+        <span class="muted" id="scanInfo"></span>
+        <span class="grow"></span>
+        <button class="btn ghost sm" id="btnExpand">展开</button>
+        <button class="btn ghost sm" id="btnCollapse">折叠</button>
+        <button class="btn sm" id="btnAddRoot">+ 根节点</button>
+      </div>
+      <div class="tree" id="tree">
+        <div class="empty">尚未检查。点击「重新检查」开始。</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">作者 Eyzer ｜ 版本 1.0 ｜ 纯本地运行，文件不会上传</footer>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modalBox">
+    <div class="modalHead">
+      <strong>选择目录</strong>
+      <button class="btn ghost sm" id="mClose">关闭</button>
+    </div>
+    <div class="path" id="mPath"></div>
+    <div class="dirlist" id="mList"></div>
+    <div class="modalFoot">
+      <button class="btn ghost sm" id="mUp">上一级</button>
+      <button class="btn primary sm" id="mPick">选择此目录</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

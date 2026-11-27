@@ -1,0 +1,8 @@
+# 统一换行符：脚本在 Linux/ARM64 上必须保持 LF
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.zip binary
