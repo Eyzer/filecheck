@@ -6,7 +6,7 @@
 
 按目录核对材料收齐了没有：配好「应该有哪些目录、每个目录里应该有哪些文件」，用文件名做模糊或正则匹配，一眼看出哪个目录缺东西。
 
-作者：Eyzer ｜ 版本 2.0 ｜ 纯本地运行，文件不会上传
+作者：Eyzer ｜ 版本 2.0.1 ｜ 纯本地运行，文件不会上传
 
 ## 下载
 
@@ -14,8 +14,8 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `filecheck-v2.0.0-standalone.html` | **单文件版**，下载后双击用浏览器打开即用，不需要 Python |
-| `filecheck-v2.0.0.zip` | Python 版整套（app.py + web/ + demo/），解压后 `python3 app.py` |
+| `filecheck-v2.0.1-standalone.html` | **单文件版**，下载后双击用浏览器打开即用，不需要 Python |
+| `filecheck-v2.0.1.zip` | Python 版整套（app.py + web/ + demo/），解压后 `python3 app.py` |
 
 也可以直接克隆仓库：
 

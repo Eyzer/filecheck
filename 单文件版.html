@@ -345,7 +345,7 @@ code{background:rgba(120,120,128,.12);border-radius:5px;padding:1px 5px;
     </section>
   </main>
 
-  <footer class="foot">作者 Eyzer ｜ 版本 2.0 单文件版 ｜ 纯本地运行，文件不会上传</footer>
+  <footer class="foot">作者 Eyzer ｜ 版本 2.0.1 单文件版 ｜ 纯本地运行，文件不会上传</footer>
 </div>
 
 <div class="drop" id="drop" hidden><span>放开即可扫描该文件夹</span></div>
@@ -515,9 +515,11 @@ function checkConfig(cfg, idx) {
     var out = [];
     (nodes || []).forEach(function (n) {
       if (!n || typeof n !== 'object') return;
-      var name = String(n.name || '').trim();
-      if (!name) return;
-      var nodeSegs = segs.concat([name]);
+      /* 统一分隔符：允许节点直接写多级路径（如 2026/01 或 2026\01） */
+      var parts = String(n.name || '').trim().replace(/\\/g, '/').split('/').filter(function (s) { return s && s !== '..'; });
+      if (!parts.length) return;
+      var name = parts.join('/');
+      var nodeSegs = segs.concat(parts);
       var absDirs = resolve(idx, nodeSegs);
       var rules = (n.rules || []).filter(function (r) { return r && typeof r === 'object'; });
       var reqRules = rules.filter(function (r) { return r.required !== false; });

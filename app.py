@@ -215,10 +215,13 @@ def check(config):
         for n in nodes:
             if not isinstance(n, dict):
                 continue
-            name = (n.get("name") or "").strip()
-            if not name:
+            # 统一分隔符：允许节点直接写多级路径（如 2026/01 或 2026\01）
+            name = (n.get("name") or "").strip().replace("\\", "/")
+            parts = [s for s in name.split("/") if s and s != ".."]
+            if not parts:
                 continue
-            node_segs = segs + [name]
+            name = "/".join(parts)
+            node_segs = segs + parts
             abs_dirs = resolve(dirs, root, node_segs)
             rules = [r for r in (n.get("rules") or []) if isinstance(r, dict)]
             req_rules = [r for r in rules if r.get("required", True)]
